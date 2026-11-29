@@ -152,9 +152,9 @@ jobs:
           # This job only reads the tree; no need to persist the token.
           persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.13.8"
+          version: "0.13.9"
           enable-cache: true
       - name: Sync deps
         run: uv sync --frozen
@@ -180,4 +180,4 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npm exec --prefix .github/wrangler --no-install -- wrangler deploy
+        run: npm exec --prefix .github/wrangler --no -- wrangler deploy
