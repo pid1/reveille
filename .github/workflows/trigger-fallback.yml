@@ -123,4 +123,4 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         # Tagged like the Workers Builds path, so the next run can tell.
         # Secrets set with `wrangler secret put` survive a deploy.
-        run: npm exec --prefix ../../.github/wrangler --no-install -- wrangler deploy --tag "$GITHUB_SHA" --message "trigger-fallback.yml run $GITHUB_RUN_ID"
+        run: npm exec --prefix ../../.github/wrangler --no -- wrangler deploy --tag "$GITHUB_SHA" --message "trigger-fallback.yml run $GITHUB_RUN_ID"

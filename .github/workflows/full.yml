@@ -47,7 +47,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npm exec --prefix ../../.github/wrangler --no-install -- wrangler deploy --tag "${GITHUB_SHA}"
+        run: npm exec --prefix ../../.github/wrangler --no -- wrangler deploy --tag "${GITHUB_SHA}"
       - name: Copy secrets
         working-directory: infra/full
         env:
@@ -61,4 +61,4 @@ jobs:
           # jq builds the json from the environment, so no value is echoed
           # or written to disk
           jq -n 'env | {HOME_LAT, HOME_LON, PUSHOVER_API_KEY, PUSHOVER_USER_KEY}' \
-            | npm exec --prefix ../../.github/wrangler --no-install -- wrangler secret bulk
+            | npm exec --prefix ../../.github/wrangler --no -- wrangler secret bulk
