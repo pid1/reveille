@@ -16,11 +16,12 @@
 
 ### Toolchain
 - uv manages the Python project. `pyproject.toml` sets `exclude-newer = "7 days"` under `[tool.uv]`, and `uv.lock` is committed.
-- uv installs a managed CPython for the `3.15` in `.python-version`. The uv release decides the patch version: uv 0.13.5 installs 3.15.1, and uv 0.13.7 to 0.13.9 install 3.15.2.
+- uv installs a managed CPython for the `3.15` in `.python-version`. The uv release decides the patch version: uv 0.13.5 installs 3.15.1, and uv 0.13.7 to 0.13.10 install 3.15.2.
+- `.github/wrangler/package.json` overrides ws to `^8.23.1`, because the miniflare in wrangler 4.170.0 and earlier pins ws 8.21.0 (GHSA-37g9-w4hg-h9qr). Remove the override once wrangler is 4.171.0 or later.
 
 ### Deploys outside CI
 - `.github/workflows/full.yml` deploys the `reveille-full` Worker from `infra/full/` on pushes to main, and copies HV_LAT, HV_LON and the Pushover keys into its secrets.
 - `.github/workflows/listener.yml` publishes `ghcr.io/pid1/reveille-listener`; the Unraid NAS runs it from `listener/unraid/my-reveille-listener.xml`.
 - Cloudflare Workers Builds builds and deploys the `reveille` Worker on every push to main and on the deploy hook. The README gives the build command as `uv sync --frozen && uv run python build.py` and the deploy command as `npx wrangler deploy`. Cloudflare's own uv and npm run them, at versions set in the Cloudflare dashboard.
 - Cloudflare Workers Builds deploys the `reveille-trigger` Worker from root directory `/infra/cloudflare`. docs/scheduling.md gives the deploy command as `npx wrangler deploy --tag "$WORKERS_CI_COMMIT_SHA"`.
-- build.yml, full.yml and trigger-fallback.yml install wrangler from `.github/wrangler/package-lock.json` with `npm ci`, on the runner's own Node, with no setup-node step. The `engines` field of the locked wrangler sets the Node floor. Their `ubuntu-latest` runner is ubuntu-26.04, which ships Node 24.22.3 and npm 11.19.1.
+- build.yml, full.yml and trigger-fallback.yml install Node 26.13.1 with a pinned `actions/setup-node` step, then install wrangler from `.github/wrangler/package-lock.json` with `npm ci`. Node 26.13.1 ships npm 11.20.0, which reads `min-release-age` and refuses downloads with `npm exec --no`. The `engines` field of the locked wrangler sets the Node floor.
