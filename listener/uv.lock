@@ -54,27 +54,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyasn1"
-version = "0.6.5"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/88/7e/3c0da41061a2021cac7cd524fd57092adbe5b515e8bf9005702e366802e2/pyasn1-0.6.5.tar.gz", hash = "sha256:6b11616a6bcf3a40e635f082bb232fa57b5e0dd7f517bd7ddd69ec3794508a47", size = 155152, upload-time = "2026-10-27T06:32:49.125Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/19/1f/3eefd5c84c35cae44549ce1c7f7e58f7945b34f5a6bce07a135438522073/pyasn1-0.6.5-py3-none-any.whl", hash = "sha256:4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587", size = 84807, upload-time = "2026-10-27T06:32:48.045Z" },
-]
-
-[[package]]
-name = "pyasn1-modules"
-version = "0.4.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyasn1" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e9/e6/78ebbb10a8c8e4b61a59249394a4a594c1a7af95593dc933a349c8d00964/pyasn1_modules-0.4.2.tar.gz", hash = "sha256:677091de870a80aae844b1ca6134f54652fa2c8c5a52aa396440ac3106e941e6", size = 307892, upload-time = "2025-03-28T02:41:22.17Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/47/8d/d529b5d697919ba8c11ad626e835d4039be708a35b0d22de83a269a6682c/pyasn1_modules-0.4.2-py3-none-any.whl", hash = "sha256:29253a9207ce32b64c3ac6600edc75368f98473906e8fd1043bd6b5b1de2c14a", size = 181259, upload-time = "2025-03-28T02:41:19.028Z" },
-]
-
-[[package]]
 name = "pycares"
 version = "5.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -131,15 +110,17 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "slixmpp", specifier = ">=1.17.0" }]
+requires-dist = [{ name = "slixmpp", specifier = ">=1.18.0" }]
 
 [[package]]
 name = "slixmpp"
-version = "1.17.0"
+version = "1.18.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiodns" },
-    { name = "pyasn1" },
-    { name = "pyasn1-modules" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6c/ff/aac46de291c29162da5f1ef45d68a6f649a538942da28b514c866b909e35/slixmpp-1.17.0.tar.gz", hash = "sha256:05257ee0f2aecb42d6479f6071c89ad3c734fda0ee753eb4625ecdc6114d90b1", size = 809561, upload-time = "2026-07-08T21:28:36.019Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/dc/05/45328ba05b9c055cf2430339da7274820a93691ad4e543c6842069a78422/slixmpp-1.18.0.tar.gz", hash = "sha256:070ba4976c1aba2aeb79fa58b3b5bf12bc114dc002c2cfbc0204baa62cccfdf1", size = 804021, upload-time = "2026-11-28T14:09:18.587Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2a/73/6895f4a5638f23fa4282f339939d8c76336fe76f9436565ef15e1450e9c2/slixmpp-1.18.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:05c76b56722a49df922c4aac3085a54166316e280bc986f3895664d7dce38cd1", size = 1013911, upload-time = "2026-11-28T14:58:29.755Z" },
+    { url = "https://files.pythonhosted.org/packages/56/a7/226b20b84125d28c2bde89e01c732a253fcda064794fe7554777bca68787/slixmpp-1.18.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:57ad6e3a1d6ffaac1fe3e280318870af00213fd8ee7f9de2375df9def3a74b26", size = 1016862, upload-time = "2026-11-28T14:58:31.818Z" },
+]
