@@ -2,6 +2,9 @@
   "private": true,
   "description": "The wrangler that the fallback deploy workflows run, locked so its dependencies are pinned too.",
   "devDependencies": {
-    "wrangler": "4.166.0"
+    "wrangler": "4.169.1"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }

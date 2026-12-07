@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "nwws-oi listener that pushes warnings for one home point"
 requires-python = ">=3.15"
 dependencies = [
-    "slixmpp>=1.17.0",
+    "slixmpp>=1.18.0",
 ]
 
 [build-system]
