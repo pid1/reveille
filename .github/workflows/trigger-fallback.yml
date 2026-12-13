@@ -114,7 +114,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.check.outputs.deploy == 'true'
         with:
-          node-version: "26.13.1"
+          # sadr: cooldown exception CVE-2026-143942, CVE-2026-143943, CVE-2026-144276, CVE-2026-144277 and 13 more, lift when 26.15.0 clears the cooldown
+          node-version: "26.15.0"
 
       - name: Install wrangler
         if: steps.check.outputs.deploy == 'true'
