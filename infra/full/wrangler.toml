@@ -28,7 +28,7 @@ custom_domain = true
 
 [vars]
 TZ = "America/Chicago"
-DAILY_URL = "https://reveille.pid1.space/"
+DAILY_URL = "https://reveille-app.pid1.space/"
 PUSH_MIN_PRIORITY = "0"
 # fema ipaws: same codes whose local-authority alerts show and push.
 # 048121 is denton county.

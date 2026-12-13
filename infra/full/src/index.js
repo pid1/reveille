@@ -307,7 +307,7 @@ export async function run(env, now = Date.now()) {
 const FALLBACK = (daily) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>reveille full</title></head><body><pre>the full page has not been built yet, or its store
 cannot be read right now.
 
-daily briefing: <a href="${daily}">reveille.pid1.space</a>
+daily briefing: <a href="${daily}">reveille-app.pid1.space</a>
 nws text forecast: <a href="https://forecast.weather.gov/">forecast.weather.gov</a></pre></body></html>`;
 
 const HEADERS = { "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
@@ -375,7 +375,7 @@ export default {
       return new Response(`ok ${keys.length}\n`);
     }
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("method not allowed\n", { status: 405 });
-    const daily = env.DAILY_URL || "https://reveille.pid1.space/";
+    const daily = env.DAILY_URL || "https://reveille-app.pid1.space/";
     let page = null;
     try {
       page = await env.STORE.get("page", "json");

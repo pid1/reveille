@@ -1,6 +1,6 @@
 # reveille
 
-a plaintext daily morning briefing for highland village, tx. one static html page, regenerated at 4am central by cloudflare, served from cloudflare workers at [reveille.pid1.space](https://reveille.pid1.space/).
+a plaintext daily morning briefing for highland village, tx. one static html page, regenerated at 4am central by cloudflare, served from cloudflare workers at [reveille-app.pid1.space](https://reveille-app.pid1.space/).
 
 ## what's on it
 

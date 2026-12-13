@@ -14,3 +14,14 @@ compatibility_date = "2026-09-11"
 
 [assets]
 directory = "./dist"
+
+# "/" on reveille.pid1.space is the project's landing page, served by a route of pid1/pid1.github.io in
+# front of this Worker. Every other path there (last-good.json, today.txt) still comes here. The
+# briefing itself is read at reveille-app.pid1.space.
+[[routes]]
+pattern = "reveille.pid1.space"
+custom_domain = true
+
+[[routes]]
+pattern = "reveille-app.pid1.space"
+custom_domain = true
