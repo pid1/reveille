@@ -1,0 +1,227 @@
+{
+  "schema": "cygnus-project/1",
+  "project": {
+    "slug": "reveille",
+    "name": "reveille",
+    "owner": "pid1",
+    "kind": "Static page",
+    "tagline": "A morning briefing that loads when nothing else does",
+    "free": true,
+    "intro": "One plain page, rebuilt before dawn: weather alerts, the forecast, grid status, local incidents and HF band conditions, with a short summary on top. It's under 20 KB with no JavaScript, so it opens on the worst connection you have.",
+    "status": "early",
+    "status_note": "Built for one town in Texas. The sources are easy to read in the code, and you'd swap in your own for anywhere else.",
+    "repo_url": "https://github.com/pid1/reveille",
+    "license": "Open source, BSD 3-Clause",
+    "license_url": "https://opensource.org/license/bsd-3-clause",
+    "cost": "Hosting is free. The AI summary needs an Anthropic API key and makes one short call each morning. Without a key, the page builds with the raw data.",
+    "requirements": [
+      "A Cloudflare account and a fork of the repo",
+      "Your location, and local feeds to replace the Texas ones",
+      "Optional: API keys for the summary, grid status and phone alerts"
+    ]
+  },
+  "updated": "2026-12-07",
+  "facts": [
+    {
+      "icon": "scale",
+      "text": "Open source"
+    },
+    {
+      "icon": "feather",
+      "text": "Under 20 KB"
+    },
+    {
+      "icon": "file-code",
+      "text": "No JavaScript"
+    }
+  ],
+  "sections": [
+    {
+      "id": "page",
+      "title": "On the page"
+    },
+    {
+      "id": "delivery",
+      "title": "Getting it to you"
+    }
+  ],
+  "features": [
+    {
+      "id": "tiny",
+      "title": "Small enough for a bad day",
+      "line": "No scripts, fonts, images or trackers. A page this size loads on a 2G fallback, hotel Wi-Fi or a tethered phone in a storm.",
+      "icon": "feather",
+      "section": "delivery",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "storm"
+    },
+    {
+      "id": "summary",
+      "title": "The bottom line, first",
+      "line": "A short summary says what changed and what to act on. On a quiet day it says NSTR, nothing significant to report, and leaves you alone.",
+      "icon": "text",
+      "section": "page",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "quiet"
+    },
+    {
+      "id": "push",
+      "title": "Wakes your phone only when it matters",
+      "line": "The summary is sent as a notification when there's something to say. Quiet mornings stay quiet.",
+      "icon": "bell",
+      "section": "delivery",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "weather",
+      "title": "Alerts and forecast",
+      "line": "National Weather Service alerts, three days of forecast, and the severe storm outlook when there's a risk.",
+      "icon": "cloud-lightning",
+      "section": "page",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "grid",
+      "title": "Grid status",
+      "line": "Conditions on the Texas power grid, shown only when they aren't normal.",
+      "icon": "plug-zap",
+      "section": "page",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "incidents",
+      "title": "Incidents nearby",
+      "line": "Reports within 25 miles in the last 24 hours, from a community-run map.",
+      "icon": "map-pin",
+      "section": "page",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "hf",
+      "title": "HF band conditions",
+      "line": "Day and night conditions for each band group, for radio operators.",
+      "icon": "radio",
+      "section": "page",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "local",
+      "title": "Local feeds, read for you",
+      "line": "City, police and fire posts feed the summary, with a link when there's something new.",
+      "icon": "megaphone",
+      "section": "page",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "failures",
+      "title": "Says what failed",
+      "line": "A source that's down is named in one line at the top, so a quiet page never hides a broken one.",
+      "icon": "triangle-alert",
+      "section": "delivery",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "last-good",
+      "title": "Last good copy",
+      "line": "Slow-moving data falls back to yesterday's copy, clearly labeled.",
+      "icon": "history",
+      "section": "delivery",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "backup-build",
+      "title": "Two ways to build",
+      "line": "Cloudflare builds the page, and GitHub Actions steps in if it doesn't.",
+      "icon": "repeat",
+      "section": "delivery",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "full",
+      "title": "A fuller page",
+      "line": "A second page adds hourly weather and seven days, rebuilt every ten minutes.",
+      "icon": "sun",
+      "section": "page",
+      "size": "detail",
+      "status": "shipped"
+    }
+  ],
+  "exhibits": {
+    "storm": {
+      "type": "image",
+      "src": "assets/storm.png",
+      "alt": "The reveille page on a stormy day: a three-line summary, a wind advisory, the forecast and grid status",
+      "caption": "A sample page for a made-up town.",
+      "source": "Screenshot in the repo, demo data"
+    },
+    "quiet": {
+      "type": "image",
+      "src": "assets/quiet.png",
+      "alt": "The reveille page on a quiet day, where the summary is the single line NSTR",
+      "source": "Screenshot in the repo, demo data",
+      "wide": true
+    }
+  },
+  "steps": [
+    {
+      "title": "Before dawn",
+      "line": "A scheduled build starts at about 4:20 AM."
+    },
+    {
+      "title": "It gathers",
+      "line": "Each source is fetched on its own, so one failure doesn't stop the rest."
+    },
+    {
+      "title": "It sums up",
+      "line": "Claude writes a few sentences, or NSTR."
+    },
+    {
+      "title": "You read",
+      "line": "The page is live, and your phone buzzes if there's news."
+    }
+  ],
+  "install": {
+    "heading": "Run your own",
+    "intro": "Try it on your computer first. Deploying it needs a Cloudflare account and a schedule.",
+    "button": "Run your own",
+    "nav": "Run it",
+    "commands": [
+      {
+        "label": "Build it locally",
+        "code": "git clone https://github.com/pid1/reveille && cd reveille\nuv sync\n# put your location in .env, see the README\nuv run --env-file .env python build.py\nopen dist/index.html"
+      }
+    ],
+    "after": "The README covers deployment, the schedule and every optional key.",
+    "docs_url": "https://github.com/pid1/reveille#local-development",
+    "docs_label": "Setup guide"
+  },
+  "limits": [
+    {
+      "title": "Once a day",
+      "line": "Conditions change after the build. Check a live source before you act."
+    },
+    {
+      "title": "Tuned for one place",
+      "line": "Expect to replace several sources for your own area."
+    },
+    {
+      "title": "Other people's data",
+      "line": "Community maps and public APIs go down or change. The page tells you when they do."
+    }
+  ],
+  "assets": {
+    "mark": "assets/mark.svg",
+    "hero": "assets/hero.svg"
+  }
+}
