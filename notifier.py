@@ -36,7 +36,7 @@ _MAX_MESSAGE_CHARS = 1024
 _MAX_TITLE_CHARS = 250
 
 # where the briefing is published. overridable with REVEILLE_PAGE_URL.
-PAGE_URL = "https://reveille.pid1.space/"
+PAGE_URL = "https://reveille-app.pid1.space/"
 
 # sent in place of the BLUF when the summary step failed.
 FALLBACK_MESSAGE = "briefing up, summary unavailable."
