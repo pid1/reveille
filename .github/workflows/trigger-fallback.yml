@@ -5,7 +5,8 @@ name: trigger worker fallback deploy
 #
 # The primary path is a Workers Builds trigger on the reveille-trigger Worker,
 # with its root directory at infra/cloudflare/ and watch paths limited to it,
-# deploying with `npx wrangler deploy --tag "$WORKERS_CI_COMMIT_SHA"`. This
+# deploying with the wrangler locked in .github/wrangler and tagging the version
+# with the commit (docs/scheduling.md has the full command). This
 # workflow is for the pushes that path misses entirely: a Cloudflare incident,
 # a revoked GitHub App, a dropped webhook.
 #

@@ -130,8 +130,8 @@ that manual deploy is only needed once, for the secrets. after that, changes
 to `infra/cloudflare/` on main deploy themselves: a workers builds trigger on
 the `reveille-trigger` worker (root directory `/infra/cloudflare`, watch
 paths limited to it, deploy command
-`npx wrangler@4.173.1 deploy --tag "$(git rev-parse HEAD 2>/dev/null || echo $WORKERS_CI_COMMIT_SHA)"`,
-with wrangler pinned to the version in `.github/wrangler/package.json`) is the primary path,
+`npm ci --prefix ../../.github/wrangler && npm exec --prefix ../../.github/wrangler --no -- wrangler deploy --tag "$(git rev-parse HEAD 2>/dev/null || echo $WORKERS_CI_COMMIT_SHA)"`,
+which runs the wrangler locked in this repository) is the primary path,
 and `.github/workflows/trigger-fallback.yml` deploys ten minutes later only
 if the serving version's commit tag does not already include the change.
 secrets survive both.
