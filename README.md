@@ -105,7 +105,8 @@ same build, but only as a fallback, so both need the same secrets.
 1. create the `reveille` worker and connect it to this repository under
    **workers & pages -> create -> connect to git**
 2. build command `uv sync --frozen && uv run python build.py`, deploy
-   command `npx wrangler deploy`
+   command `npx wrangler@4.173.1 deploy` (pinned; keep it equal to the version in
+   `.github/wrangler/package.json`)
 3. set `HV_LAT`, `HV_LON`, `HV_CITY`, `HV_TIMEZONE`, `ANTHROPIC_API_KEY`,
    `GRIDSTATUS_API_KEY` and the `PUSHOVER_*` values as build **secrets**
    under **settings -> builds -> build variables and secrets**
