@@ -29,6 +29,9 @@ log = logging.getLogger("nwws")
 HOST = "nwws-oi.weather.gov"
 ROOM = "nwws@conference.nwws-oi.weather.gov"
 STALL_SECONDS = 300  # nwws carries a product every few seconds; 5 quiet minutes is a stall
+RETRY_SECONDS = 30
+MAX_RETRY_SECONDS = 120  # a warning can't wait out a long back-off once the feed returns
+REFUSED_SECONDS = 1800  # nws asks clients not to hammer a refused login
 
 
 class Config:
@@ -136,10 +139,42 @@ class Engine:
 # -- xmpp -------------------------------------------------------------------
 
 
+def single_use(base):
+    """a slixmpp client that stays down once retired. slixmpp brings an old
+    client back in two ways: abort() leaves an attempt that has not connected
+    yet running, and a missed keepalive ping makes it reconnect by itself.
+    either one becomes a second session beside the next client's."""
+
+    class SingleUse(base):
+        retired = False
+
+        def connect(self, *args, **kwargs):
+            if self.retired:
+                refused = asyncio.get_running_loop().create_future()
+                refused.set_result(None)
+                return refused
+            return super().connect(*args, **kwargs)
+
+        def retire(self):
+            self.retired = True
+            self.cancel_connection_attempt()
+            self.abort()
+
+    return SingleUse
+
+
+def retry_delay(last: int, auth_failed: bool, products: int) -> int:
+    if auth_failed:
+        return REFUSED_SECONDS
+    if products:
+        return RETRY_SECONDS
+    return min(last * 2, MAX_RETRY_SECONDS)
+
+
 async def listen(cfg: Config, engine: Engine) -> None:
     import slixmpp  # imported here so replay and tests need no xmpp stack
 
-    class Client(slixmpp.ClientXMPP):
+    class Client(single_use(slixmpp.ClientXMPP)):
         def __init__(self):
             super().__init__(f"{cfg.user}@{HOST}/{cfg.resource}", cfg.password)
             self.register_plugin("xep_0045")
@@ -175,7 +210,7 @@ async def listen(cfg: Config, engine: Engine) -> None:
             self.last = time.monotonic()
             engine.handle(x.text)
 
-    delay = 30
+    delay = RETRY_SECONDS
     while True:
         client = Client()
         done = asyncio.Event()
@@ -203,7 +238,6 @@ async def listen(cfg: Config, engine: Engine) -> None:
                 quiet = time.monotonic() - client.last
                 if quiet > STALL_SECONDS:
                     log.warning("no products for %ds, reconnecting", int(quiet))
-                    client.abort()
                     done.set()
                 elif client.products:
                     await asyncio.to_thread(ping, cfg.healthcheck)
@@ -211,14 +245,8 @@ async def listen(cfg: Config, engine: Engine) -> None:
         dog = asyncio.create_task(watchdog())
         await done.wait()
         dog.cancel()
-        client.abort()
-        if client.auth_failed:
-            # nws asks clients not to hammer a refused login
-            delay = 1800
-        elif client.products:
-            delay = 30
-        else:
-            delay = min(delay * 2, 1800)
+        client.retire()
+        delay = retry_delay(delay, client.auth_failed, client.products)
         log.info("disconnected after %d products; retrying in %ds", client.products, delay)
         await asyncio.sleep(delay)
 
