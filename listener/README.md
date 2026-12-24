@@ -81,4 +81,5 @@ docker logs --tail 50 reveille-listener      # on the nas
 ```
 
 a healthy log says `joined nwws@conference.nwws-oi.weather.gov` and then nothing until a push.
-if no product arrives for 5 minutes it reconnects by itself.
+if no product arrives for 5 minutes it drops that connection for good and opens a new one, waiting
+at most 2 minutes between tries (30 after a refused login).
